@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e241b" />
+  <title>Math Quest</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <noscript>Math Quest needs JavaScript to run.</noscript>
+
+  <div id="game-app">
+
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="screen-menu" class="screen active">
+      <img src="assets/ui/title_math_quest.png" alt="Math Quest" class="banner-title" />
+      <div class="menu-buttons">
+        <button id="btn-play" type="button">PLAY</button>
+        <button id="btn-setting" type="button">SETTING</button>
+        <button id="btn-credit" type="button">CREDIT</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PROFILE SELECTION -->
+    <section id="screen-profile" class="screen">
+      <img src="assets/ui/title_who_is_playing.png" alt="Who Is Playing?" class="banner-title" />
+      <div id="profile-list" class="vertical-list"></div>
+      <div id="new-player-box" class="hidden">
+        <input id="new-player-name" type="text" maxlength="16" placeholder="Enter player name"
+               autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Player name" />
+        <button id="btn-save-player" type="button">CREATE</button>
+        <button id="btn-cancel-player" type="button">CANCEL</button>
+      </div>
+      <button id="btn-profile-back" class="btn-back" type="button">BACK</button>
+    </section>
+
+    <!-- SCREEN 3A: STAGE SELECTION -->
+    <section id="screen-stage" class="screen">
+      <img src="assets/ui/title_choose_stage.png" alt="Choose Your Stage" class="banner-title" />
+      <div id="stage-list" class="vertical-list"></div>
+      <button id="btn-stage-back" class="btn-back" type="button">BACK</button>
+    </section>
+
+    <!-- SCREEN 3B: HERO SELECTION -->
+    <section id="screen-hero" class="screen">
+      <img src="assets/ui/title_select_hero.png" alt="Select Your Hero" class="banner-title" />
+      <div id="hero-list" class="vertical-list"></div>
+      <button id="btn-hero-back" class="btn-back" type="button">BACK</button>
+    </section>
+
+    <!-- SCREEN 4: TURN-BASED BATTLE -->
+    <section id="screen-battle" class="screen">
+      <div class="battle-top-bar">
+        <div class="combatant-hud">
+          <div id="hero-hud-name">HERO</div>
+          <div id="hero-hearts" class="hearts-row"></div>
+        </div>
+        <div class="round-stack">
+          <div id="round-indicator">ROUND 1</div>
+          <div id="phase-indicator" class="phase-badge phase-attack">ATTACK</div>
+        </div>
+        <div class="combatant-hud">
+          <div id="enemy-hud-name">ENEMY</div>
+          <div id="enemy-hearts" class="hearts-row"></div>
+        </div>
+      </div>
+
+      <div class="battle-arena">
+        <div id="hero-slot" class="combatant-slot">
+          <div class="turn-arrow">▼</div>
+          <img id="hero-sprite" src="assets/characters/hero_knight/idle.png" alt="Hero" class="sprite" />
+        </div>
+
+        <div class="question-panel">
+          <div id="question-text">3 + 2 = ?</div>
+          <div id="answer-feedback" class="answer-feedback hidden" aria-live="polite"></div>
+          <button id="btn-acknowledge" class="btn-acknowledge hidden" type="button">OK</button>
+        </div>
+
+        <div id="tutorial-callout" class="tutorial-callout hidden" role="dialog" aria-live="polite">
+          <div id="tutorial-step-badge" class="tutorial-badge">TUTORIAL 1/3</div>
+          <p id="tutorial-text"></p>
+          <div class="tutorial-actions">
+            <button id="btn-tutorial-skip" type="button">SKIP</button>
+            <button id="btn-tutorial-next" type="button">GOT IT</button>
+          </div>
+        </div>
+
+        <div id="enemy-slot" class="combatant-slot">
+          <div class="turn-arrow">▼</div>
+          <img id="enemy-sprite" src="assets/characters/enemy_goblin/idle.png" alt="Enemy" class="sprite" />
+        </div>
+      </div>
+
+      <div class="battle-bottom-bar">
+        <button id="btn-quit" type="button">QUIT</button>
+        <div id="answer-choices" class="choices-grid">
+          <button class="choice-btn" type="button"></button>
+          <button class="choice-btn" type="button"></button>
+          <button class="choice-btn" type="button"></button>
+          <button class="choice-btn" type="button"></button>
+        </div>
+        <button id="btn-hint" type="button">HINT</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: VICTORY -->
+    <section id="screen-victory" class="screen">
+      <img src="assets/ui/title_victory.png" alt="Victory!" class="banner-title" />
+      <p id="victory-message">Stage clear! Amazing math skills!</p>
+      <div class="outcome-actions">
+        <button id="btn-victory-menu" type="button">MENU</button>
+        <button id="btn-victory-next" type="button">NEXT</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: TRY AGAIN -->
+    <section id="screen-lose" class="screen">
+      <img src="assets/ui/title_try_again.png" alt="Try Again!" class="banner-title" />
+      <p id="lose-message">Out of hearts. Do not give up!</p>
+      <div class="outcome-actions">
+        <button id="btn-lose-menu" type="button">MENU</button>
+        <button id="btn-lose-retry" type="button">RETRY</button>
+      </div>
+    </section>
+
+    <!-- MODALS -->
+    <div id="modal-backdrop" class="modal hidden">
+      <div id="modal-setting" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-setting">
+        <h2 id="title-setting">SETTING</h2>
+        <div class="setting-row">
+          <span>MUSIC</span>
+          <button id="btn-music-toggle" type="button">ON</button>
+        </div>
+        <button class="btn-close-modal" type="button" aria-label="Close">X</button>
+      </div>
+
+      <div id="modal-credit" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-credit">
+        <h2 id="title-credit">CREDIT</h2>
+        <div id="credit-text">
+          <p><strong>Math Quest</strong> (v1.0 alpha)<br>Educational Math RPG for Year 1 Students</p>
+          <p><strong>Developer:</strong><br>Mohamad Zulfadhli Bin Fadil (2024591127)</p>
+          <p><strong>Subject:</strong><br>CSC536 - MULTIMEDIA INSTRUCTIONAL DESIGN</p>
+          <p><strong>Assignment:</strong><br>Interactive Learning Media</p>
+          <p><strong>Lecturer:</strong><br>TS. DR. AHMAD FAIZ BIN GHAZALI</p>
+        </div>
+        <button class="btn-close-modal" type="button" aria-label="Close">X</button>
+      </div>
+
+      <div id="modal-hint" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-hint">
+        <h2 id="title-hint">HINT</h2>
+        <div id="hint-visual" class="hint-visual"></div>
+        <p id="hint-text">Count carefully step by step!</p>
+        <button class="btn-close-modal" type="button" aria-label="Close">X</button>
+      </div>
+
+      <div id="modal-quit" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="title-quit">
+        <h2 id="title-quit">You want to quit?</h2>
+        <div class="modal-actions">
+          <button id="btn-quit-yes" type="button">YES</button>
+          <button id="btn-quit-no" type="button">NO</button>
+        </div>
+      </div>
+
+      <div id="modal-delete-profile" class="modal-card hidden" role="dialog" aria-modal="true" aria-labelledby="delete-profile-title">
+        <h2 id="delete-profile-title">Delete this player?</h2>
+        <p id="delete-profile-text">All stage progress for this player will be removed.</p>
+        <div class="modal-actions">
+          <button id="btn-delete-yes" type="button">YES</button>
+          <button id="btn-delete-no" type="button">NO</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
